@@ -1,0 +1,21 @@
+# Environment secrets
+.env
+server/.env
+
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Build output & Netlify local cache
+public/
+.netlify/
+
+# Local private registration data
+server/data/*.json
+
+# Archives
+*.zip
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Spoorthi K P Client Registrations</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 80px; position: relative; z-index: 2; }
+    .admin-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+    .admin-title { font-family: var(--font-display); font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 700; margin: 0; }
+    .admin-sub { color: var(--text-muted); font-size: 0.9rem; margin: 4px 0 0; }
+    .auth-card { max-width: 520px; margin: 60px auto; padding: 30px; }
+    .auth-card h2 { font-size: 1.4rem; margin-bottom: 8px; }
+    .auth-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0 0 18px; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .stat-box { padding: 18px 20px; }
+    .stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.05; color: var(--accent); }
+    .stat-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 6px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 1; }
+    .admin-input, .admin-select { padding: 10px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); font-family: var(--font-body); font-size: 0.88rem; outline: none; }
+    .admin-input:focus, .admin-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15); }
+    .reg-list { display: flex; flex-direction: column; gap: 14px; }
+    .reg-card { padding: 20px 22px; }
+    .reg-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .reg-ref { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+    .reg-date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); }
+    .reg-title { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; margin: 2px 0 4px; }
+    .reg-meta { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px; }
+    .reg-details { font-size: 0.88rem; color: var(--text); opacity: 0.9; background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin: 10px 0 12px; white-space: pre-wrap; }
+    .reg-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .status-pill { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--border); }
+    .status-new { color: #c8ff2e; border-color: rgba(200,255,46,0.4); background: rgba(200,255,46,0.1); }
+    .status-contacted { color: #60a5fa; border-color: rgba(96,165,250,0.4); background: rgba(96,165,250,0.1); }
+    .status-in_progress { color: #fbbf24; border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.1); }
+    .status-completed { color: #4ade80; border-color: rgba(74,222,128,0.4); background: rgba(74,222,128,0.1); }
+    .status-archived { color: #94a3b8; border-color: rgba(148,163,184,0.3); }
+    .btn-danger { border-color: rgba(248,113,113,0.4); color: #f87171; background: rgba(248,113,113,0.08); padding: 7px 12px; font-size: 0.78rem; }
+    .btn-danger:hover { background: rgba(248,113,113,0.18); border-color: #f87171; }
+    .err-msg { color: #f87171; font-size: 0.84rem; margin-top: 10px; }
+    @media (max-width: 780px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <div class="admin-wrap">
+    <header class="admin-top">
+      <div>
+        <div class="section-eyebrow">ADMIN CONSOLE</div>
+        <h1 class="admin-title">Client Registrations</h1>
+        <p class="admin-sub" id="api-label">Connect to your Node.js / Express backend to view, update, and export client leads.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-secondary" style="padding:9px 16px;font-size:0.82rem;">← Back to Portfolio</a>
+        <button type="button" id="logout-btn" class="btn btn-secondary" style="padding:9px 16px;font-size:0.82rem;display:none;">Disconnect</button>
+      </div>
+    </header>
+
+    <!-- Sign-in / Connect Card -->
+    <section class="card auth-card" id="auth-card">
+      <h2>Connect to Backend API</h2>
+      <p>Enter your deployed backend API URL and the <code>ADMIN_API_KEY</code> configured in <code>server/.env</code>. Credentials stay only in this browser session.</p>
+      <form id="auth-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="field">
+          <label for="api-url-input">API Base URL</label>
+          <input id="api-url-input" class="admin-input" type="text" placeholder="/api/registrations or https://your-api.onrender.com/api/registrations" required />
+        </div>
+        <div class="field">
+          <label for="admin-key-input">Admin API Key (<code>x-admin-key</code>)</label>
+          <input id="admin-key-input" class="admin-input" type="password" placeholder="Enter your ADMIN_API_KEY" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Connect &amp; Load Registrations</button>
+        <div class="err-msg" id="auth-error"></div>
+      </form>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section id="dashboard" style="display:none;">
+      <div class="stats-row">
+        <div class="card stat-box"><div class="stat-num" id="st-total">0</div><div class="stat-label">Total Leads</div></div>
+        <div class="card stat-box"><div class="stat-num" id="st-new">0</div><div class="stat-label">New</div></div>
+        <div class="card stat-box"><div class="stat-num" id="st-active">0</div><div class="stat-label">In Progress / Contacted</div></div>
+        <div class="card stat-box"><div class="stat-num" id="st-done">0</div><div class="stat-label">Completed</div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input id="search-input" class="admin-input" type="search" placeholder="Search name, email, ref ID, project..." style="min-width:240px;flex:1;max-width:360px;" />
+          <select id="status-filter" class="admin-select">
+            <option value="all">All statuses</option>
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="refresh-btn" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">↻ Refresh</button>
+          <button type="button" id="csv-btn" class="btn btn-primary" style="padding:9px 14px;font-size:0.8rem;">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="reg-list" id="reg-list"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    (() => {
+      const $ = (s) => document.querySelector(s);
+      const esc = (v = "") => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+      const defaultEndpoint = window.PORTFOLIO_CONFIG?.registrationBackend?.endpoint || "/api/registrations";
+
+      const apiInput = $("#api-url-input");
+      const keyInput = $("#admin-key-input");
+      const authCard = $("#auth-card");
+      const dashboard = $("#dashboard");
+      const authError = $("#auth-error");
+      const logoutBtn = $("#logout-btn");
+      const apiLabel = $("#api-label");
+
+      let apiUrl = sessionStorage.getItem("skp_admin_api") || defaultEndpoint;
+      let adminKey = sessionStorage.getItem("skp_admin_key") || "";
+      let items = [];
+
+      apiInput.value = apiUrl;
+
+      let toastTimer;
+      function toast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+      }
+
+      async function fetchList(showErrors = true) {
+        authError.textContent = "";
+        try {
+          const res = await fetch(apiUrl, { headers: { "x-admin-key": adminKey, Accept: "application/json" } });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          items = Array.isArray(data.items) ? data.items : [];
+          apiLabel.textContent = `Connected to ${apiUrl} · Storage: ${(data.storage || "api").toUpperCase()} · Last synced ${new Date().toLocaleTimeString()}`;
+          authCard.style.display = "none";
+          dashboard.style.display = "block";
+          logoutBtn.style.display = "inline-flex";
+          render();
+          return true;
+        } catch (err) {
+          if (showErrors) authError.textContent = `Could not connect: ${err.message}. Make sure your Node.js server is running with ADMIN_API_KEY set.`;
+          return false;
+        }
+      }
+
+      function render() {
+        const q = $("#search-input").value.trim().toLowerCase();
+        const f = $("#status-filter").value;
+        const filtered = items.filter((r) => {
+          const okStatus = f === "all" || (r.status || "new") === f;
+          const hay = [r.refId, r.name, r.email, r.phone, r.projectTitle, r.details, (r.services || []).join(" ")].join(" ").toLowerCase();
+          return okStatus && (!q || hay.includes(q));
+        });
+
+        $("#st-total").textContent = String(items.length);
+        $("#st-new").textContent = String(items.filter((r) => (r.status || "new") === "new").length);
+        $("#st-active").textContent = String(items.filter((r) => ["contacted", "in_progress"].includes(r.status)).length);
+        $("#st-done").textContent = String(items.filter((r) => r.status === "completed").length);
+
+        const wrap = $("#reg-list");
+        if (!filtered.length) {
+          wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);padding:34px;">No registrations match your filter yet.</div>`;
+          return;
+        }
+
+        wrap.innerHTML = filtered.map((r) => {
+          const st = r.status || "new";
+          const services = Array.isArray(r.services) ? r.services : String(r.services || "").split(",").filter(Boolean);
+          const waDigits = String(r.phone || "").replace(/\D/g, "");
+          return `
+            <article class="card reg-card">
+              <div class="reg-card-head">
+                <div>
+                  <span class="reg-ref">${esc(r.refId)}</span>
+                  <span class="status-pill status-${esc(st)}" style="margin-left:8px;">${esc(st.replace("_", " "))}</span>
+                  <div class="reg-title">${esc(r.projectTitle)}</div>
+                </div>
+                <span class="reg-date">${esc(new Date(r.createdAt).toLocaleString())}</span>
+              </div>
+              <div class="reg-meta">
+                <strong>${esc(r.name)}</strong> ·
+                <a href="mailto:${esc(r.email)}" style="color:var(--accent)">${esc(r.email)}</a> ·
+                <a href="tel:${esc(r.phone)}">${esc(r.phone)}</a> ·
+                Preferred: <strong>${esc(r.preferredChannel || "WhatsApp")}</strong>
+              </div>
+              <div class="tag-row">
+                ${services.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}
+                <span class="tag">Timeline: ${esc(r.timeline || "—")}</span>
+                <span class="tag">Budget: ${esc(r.budget || r.projectType || "Let's discuss")}</span>
+              </div>
+              <div class="reg-details">${esc(r.details)}</div>
+              <div class="reg-actions">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <select class="admin-select" data-status-for="${esc(r.refId)}" style="padding:7px 10px;font-size:0.78rem;">
+                    ${["new","contacted","in_progress","completed","archived"].map((opt) => `<option value="${opt}" ${st === opt ? "selected" : ""}>${opt.replace("_"," ")}</option>`).join("")}
+                  </select>
+                  ${waDigits ? `<a class="btn btn-secondary" style="padding:7px 12px;font-size:0.78rem;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${waDigits}?text=${encodeURIComponent(`Hi ${r.name}, thanks for registering "${r.projectTitle}" (${r.refId})!`)}">WhatsApp ↗</a>` : ""}
+                  <a class="btn btn-secondary" style="padding:7px 12px;font-size:0.78rem;" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(`Re: ${r.projectTitle} [${r.refId}]`)}">Reply Email ↗</a>
+                </div>
+                <button type="button" class="btn btn-danger" data-delete-for="${esc(r.refId)}">Delete</button>
+              </div>
+            </article>`;
+        }).join("");
+
+        wrap.querySelectorAll("[data-status-for]").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            const refId = sel.dataset.statusFor;
+            const res = await fetch(`${apiUrl}/${encodeURIComponent(refId)}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json", "x-admin-key": adminKey },
+              body: JSON.stringify({ status: sel.value }),
+            });
+            if (res.ok) {
+              toast(`Updated ${refId} → ${sel.value}`);
+              await fetchList(false);
+            } else {
+              toast("Failed to update status.");
+            }
+          });
+        });
+
+        wrap.querySelectorAll("[data-delete-for]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const refId = btn.dataset.deleteFor;
+            if (!confirm(`Delete registration ${refId}?`)) return;
+            const res = await fetch(`${apiUrl}/${encodeURIComponent(refId)}`, {
+              method: "DELETE",
+              headers: { "x-admin-key": adminKey },
+            });
+            if (res.ok) {
+              toast(`Deleted ${refId}`);
+              await fetchList(false);
+            } else {
+              toast("Failed to delete.");
+            }
+          });
+        });
+      }
+
+      $("#auth-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        apiUrl = apiInput.value.trim().replace(/\/+$/, "");
+        adminKey = keyInput.value.trim();
+        const ok = await fetchList(true);
+        if (ok) {
+          sessionStorage.setItem("skp_admin_api", apiUrl);
+          sessionStorage.setItem("skp_admin_key", adminKey);
+          toast("Connected to backend!");
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        sessionStorage.removeItem("skp_admin_key");
+        adminKey = "";
+        keyInput.value = "";
+        dashboard.style.display = "none";
+        logoutBtn.style.display = "none";
+        authCard.style.display = "block";
+      });
+
+      $("#refresh-btn").addEventListener("click", () => fetchList(false).then(() => toast("Refreshed!")));
+      $("#search-input").addEventListener("input", render);
+      $("#status-filter").addEventListener("change", render);
+
+      $("#csv-btn").addEventListener("click", () => {
+        if (!items.length) return toast("Nothing to export.");
+        const headers = ["Ref ID","Status","Date","Name","Email","Phone","Services","Timeline","Budget","Channel","Project Title","Details"];
+        const rows = items.map((r) => [r.refId, r.status, r.createdAt, r.name, r.email, r.phone, (r.services||[]).join(" | "), r.timeline, r.budget, r.preferredChannel, r.projectTitle, r.details].map((v) => `"${String(v||"").replace(/"/g,'""')}"`).join(","));
+        const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "spoorthi-registrations.csv"; a.click();
+        URL.revokeObjectURL(url);
+        toast("CSV exported!");
+      });
+
+      if (adminKey) fetchList(false);
+    })();
+  </script>
+</body>
+</html>

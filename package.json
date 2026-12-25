@@ -1,0 +1,10 @@
+{
+  "name": "spoorthi-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spoorthi K P portfolio frontend + Netlify Functions & Blobs registration backend.",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "@netlify/functions": "^3.0.0"
+  }
+}

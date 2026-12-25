@@ -1,0 +1,27 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Full-Stack Netlify Configuration:
+# - Frontend static files are copied into /public and served from Netlify CDN
+# - Backend REST API runs in netlify/functions/ (outside publish dir!) with Netlify Blobs storage
+# - /server, /netlify, package.json, and .env are NEVER published as static files
+
+[build]
+  publish = "public"
+  command = "mkdir -p public && cp index.html styles.css data.js app.js admin.html 404.html public/"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spoorthi K P — Full Stack, AI Engineer &amp; Custom Software Services</title>
+  <meta name="description" content="Portfolio of Spoorthi K P — Full Stack Developer, AI Project Intern at Altimetrik, and builder of custom software, web apps, and database systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Neon Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Ambient Drifting Glow Orbs -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Desktop Cursor Halo -->
+  <div class="cursor-halo" id="cursor-halo" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas (for client registration celebration) -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Pill Navbar -->
+  <header class="nav-wrap">
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+      <a href="#top" class="nav-brand">
+        <span class="brand-dot"></span>
+        <span>spoorthi.kp</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <div class="nav-pill-bg" id="nav-pill-bg"></div>
+        <a href="#impact" class="nav-link" data-section="impact">Impact</a>
+        <a href="#systems" class="nav-link" data-section="systems">Systems</a>
+        <a href="#journey" class="nav-link" data-section="journey">Journey</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#room" class="nav-link" data-section="room">Room</a>
+        <a href="#services" class="nav-link" data-section="services">Services</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#register" class="nav-cta magnetic">Register Project</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#impact">01 · Impact</a>
+    <a href="#systems">02 · Systems</a>
+    <a href="#journey">03 · Journey</a>
+    <a href="#skills">04 · Skills</a>
+    <a href="#room">05 · The Room</a>
+    <a href="#services">06 · Services &amp; Client Registration</a>
+    <a href="#contact">07 · Contact</a>
+  </div>
+
+  <!-- ========================================================================
+       HERO
+       ======================================================================== -->
+  <main id="top">
+    <section class="hero">
+      <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+      <div class="hero-radial" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-status">
+            <span class="dot"></span>
+            <span>Udupi, Karnataka · Open to Projects &amp; Internships</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line"><span>Spoorthi</span></span>
+            <span class="line"><span class="accent-word">K P.</span></span>
+          </h1>
+
+          <p class="hero-desc">
+            I build software that <strong>connects the dots</strong>: full-stack web apps, Databricks &amp; Snowflake pipelines, and autonomous AI agents that do the heavy lifting.
+          </p>
+
+          <div class="hero-terminal" aria-live="polite">
+            <span class="prompt-sigil">$</span>
+            <span id="typing-role">AI Project Intern @ Altimetrik</span><span class="typing-cursor"></span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#systems" class="btn btn-primary magnetic">
+              <span>Explore the systems</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
+            <a href="#register" class="btn btn-secondary magnetic">
+              <span>Hire / Register Project</span>
+            </a>
+            <button type="button" class="btn btn-secondary magnetic" id="open-resume-btn">
+              <span>Resume</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <a href="mailto:spoorthikp34@gmail.com" class="social-pill magnetic" aria-label="Email Spoorthi" title="spoorthikp34@gmail.com">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/spoorthi-k-p" target="_blank" rel="noopener noreferrer" class="social-pill magnetic" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a href="https://github.com/spoorthi34" target="_blank" rel="noopener noreferrer" class="social-pill magnetic" aria-label="GitHub" title="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-hint">
+        <span>CLICK OR MOVE TO PULSE NODES</span>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         01 / IMPACT, VISUALISED
+         ======================================================================== -->
+    <section class="section" id="impact">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">01 / IMPACT</div>
+          <h2 class="section-title">Impact, visualised</h2>
+          <p class="section-subtitle">The short version, as numbers you can see — directly from my resume and project builds.</p>
+        </div>
+
+        <div class="impact-grid">
+          <!-- Left Tall Bio Card -->
+          <article class="card impact-bio reveal">
+            <div>
+              <h3>I like systems you can see working.</h3>
+              <p>
+                I'm a Full Stack Developer and AI Project Intern at Altimetrik Software Pvt Ltd, Bengaluru — building data transformation workflows in Databricks and Snowflake alongside Generative AI &amp; Agentic solutions.
+              </p>
+              <p>
+                Outside internships, I architect React/Node web apps, multi-agent Socratic AI tutors, accessible EdTech tools, and custom software &amp; database systems for real clients.
+              </p>
+            </div>
+
+            <div class="now-box">
+              <div class="now-header">
+                <span class="tier-dot tier-prod"></span>
+                <span>RIGHT NOW</span>
+              </div>
+              <div class="now-item">
+                <span>⚡</span>
+                <div>
+                  <div class="now-label">Building</div>
+                  <div class="now-text">AI Agents, Databricks &amp; Snowflake workflows</div>
+                </div>
+              </div>
+              <div class="now-item">
+                <span>🛠️</span>
+                <div>
+                  <div class="now-label">Offering</div>
+                  <div class="now-text">Custom Software, Web &amp; Database Development</div>
+                </div>
+              </div>
+              <div class="now-item">
+                <span>🎓</span>
+                <div>
+                  <div class="now-label">Studying</div>
+                  <div class="now-text">B.Tech ISE @ GM University (CGPA 9.56/10)</div>
+                </div>
+              </div>
+              <div class="now-item">
+                <span>🏆</span>
+                <div>
+                  <div class="now-label">Momentum</div>
+                  <div class="now-text">Ignitron 2025 &amp; StackSphere Winner + 4x Finalist</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bio-meta">
+              <div class="bio-meta-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Udupi / Bengaluru, Karnataka, India</span>
+              </div>
+              <div class="bio-meta-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>B.Tech ISE, GM University · CGPA 9.56/10</span>
+              </div>
+              <div class="bio-meta-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                <span>Snowflake (6 Badges) · OpenCV · MERN · DSA II</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Metric 1: Circular Ring (65%) -->
+          <article class="card reveal reveal-delay-1">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 120 120">
+                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="ring-progress" id="impact-ring" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="ring-center"><span class="counter" data-target="65" data-suffix="%">0%</span></div>
+            </div>
+            <p class="metric-caption">
+              less LLM token usage in <strong>RepoMedic</strong> using Tree-sitter AST code search vs. whole-repo prompting.
+            </p>
+          </article>
+
+          <!-- Metric 2: Badges (6 Snowflake) -->
+          <article class="card reveal reveal-delay-2">
+            <div class="mini-badges">
+              <span class="mini-badge">❄</span>
+              <span class="mini-badge">⚡</span>
+              <span class="mini-badge">🗄</span>
+              <span class="mini-badge">🧠</span>
+              <span class="mini-badge">🔐</span>
+              <span class="mini-badge">◈</span>
+            </div>
+            <div class="metric-big"><span class="counter" data-target="6" data-suffix="×">0×</span></div>
+            <p class="metric-caption">
+              Snowflake University On-Demand badges earned (Aug 2026) plus Udemy OpenCV &amp; MERN certifications.
+            </p>
+          </article>
+
+          <!-- Metric 3: Hackathon Wins & Finalist -->
+          <article class="card reveal reveal-delay-1">
+            <div class="mini-badges">
+              <span class="mini-badge">★</span>
+              <span class="mini-badge">🏆</span>
+              <span class="mini-badge">🥈</span>
+              <span class="mini-badge">◆</span>
+            </div>
+            <div class="metric-big"><span class="counter" data-target="7" data-suffix="+">0+</span></div>
+            <p class="metric-caption">
+              competition wins &amp; national hackathon finals — Ignitron 2025, StackSphere, Monaithon, Hackfest, Hackshetra &amp; MTD.
+            </p>
+          </article>
+
+          <!-- Metric 4: Vitest Tests -->
+          <article class="card reveal reveal-delay-2">
+            <div class="pulse-bars" id="pulse-bars" aria-hidden="true"></div>
+            <div class="metric-big"><span class="counter" data-target="39">0</span></div>
+            <p class="metric-caption">
+              automated Vitest checks shipping inside <strong>AnuJnana</strong> alongside real-time MediaPipe &amp; SSE streaming.
+            </p>
+          </article>
+
+          <!-- Metric 5: Dot Matrix Academic Excellence -->
+          <article class="card dot-matrix-card reveal reveal-delay-3">
+            <div class="dot-matrix" id="dot-matrix" aria-hidden="true"></div>
+            <div class="metric-big"><span class="counter" data-target="9.56" data-decimals="2">0.00</span><span style="font-size:1.2rem;color:var(--text-dim)"> / 10</span></div>
+            <p class="metric-caption">
+              B.Tech ISE CGPA at GM University (94.28% SSLC · 84% PUC PCMB) while serving as Placement &amp; Student Coordinator.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         02 / SYSTEMS I'VE BUILT
+         ======================================================================== -->
+    <section class="section" id="systems">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">02 / SYSTEMS</div>
+          <h2 class="section-title">Systems I've built</h2>
+          <p class="section-subtitle">Pick a project and watch the data &amp; request travel live through its architecture.</p>
+        </div>
+
+        <div class="systems-tabs reveal" id="systems-tabs" role="tablist"></div>
+
+        <div class="card system-stage reveal">
+          <div class="stage-top">
+            <div class="stage-tag">
+              <span class="tier-dot tier-prod"></span>
+              <span id="sys-tag">AGENTIC AI · CLOSED-LOOP SYSTEM</span>
+            </div>
+            <button type="button" class="replay-btn" id="replay-flow-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Replay request</span>
+            </button>
+          </div>
+
+          <div class="pipeline" id="pipeline">
+            <div class="pipe-packet" id="pipe-packet" aria-hidden="true"></div>
+          </div>
+
+          <div class="pipe-log" id="pipe-log">
+            <span class="tier-dot tier-prod"></span>
+            <span id="pipe-log-text">Initializing architecture flow...</span>
+          </div>
+
+          <div class="stage-body" id="stage-body">
+            <div>
+              <h3 id="sys-title"></h3>
+              <div class="stage-sub" id="sys-subtitle"></div>
+              <p class="stage-desc" id="sys-desc"></p>
+              <a href="https://github.com/spoorthi34" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:9px 16px;font-size:0.82rem;">
+                <span>View on GitHub</span>
+                <span>↗</span>
+              </a>
+            </div>
+            <div>
+              <ul class="stage-bullets" id="sys-bullets"></ul>
+              <div class="tag-row" id="sys-stack"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hack-strip-label reveal">AWARDS, PRESENTATIONS &amp; NATIONAL HACKATHONS · 7 HIGHLIGHTS</div>
+        <div class="hack-grid" id="hack-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         03 / THE ROAD SO FAR
+         ======================================================================== -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">03 / JOURNEY</div>
+          <h2 class="section-title">The road so far</h2>
+          <p class="section-subtitle">Three chapters shaping how I engineer software, data pipelines, and AI systems. Tap one.</p>
+        </div>
+
+        <div class="card journey-stage reveal">
+          <div class="journey-cards" id="journey-cards"></div>
+          <div class="journey-curve-wrap" aria-hidden="true">
+            <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+              <path class="curve-base" d="M 166 78 C 330 78, 360 22, 500 22 C 640 22, 680 78, 834 78"></path>
+              <path class="curve-glow" id="journey-curve-glow" d="M 166 78 C 330 78, 360 22, 500 22 C 640 22, 680 78, 834 78"></path>
+              <circle cx="166" cy="78" r="7" fill="var(--bg)" stroke="var(--blue)" stroke-width="3" />
+              <circle cx="500" cy="22" r="7" fill="var(--bg)" stroke="var(--blue)" stroke-width="3" />
+              <circle cx="834" cy="78" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="3" />
+              <circle id="journey-orb" cx="834" cy="78" r="9" fill="var(--accent)" style="filter:drop-shadow(0 0 12px var(--accent));transition:cx 0.6s cubic-bezier(.22,1,.36,1), cy 0.6s cubic-bezier(.22,1,.36,1);" />
+            </svg>
+          </div>
+        </div>
+
+        <article class="card journey-detail reveal" id="journey-detail">
+          <div class="journey-detail-head">
+            <div>
+              <div class="journey-meta" id="j-meta"></div>
+              <h3 id="j-title"></h3>
+            </div>
+            <span class="journey-badge" id="j-badge"></span>
+          </div>
+          <p class="stage-desc" id="j-desc"></p>
+          <ul class="stage-bullets" id="j-bullets"></ul>
+          <div class="tag-row" id="j-stack"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         04 / SKILLS, WITH RECEIPTS
+         ======================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">04 / SKILLS</div>
+          <h2 class="section-title">Skills, with receipts</h2>
+          <p class="section-subtitle">Every skill maps straight back to where I used it. Hover or tap any pill to inspect.</p>
+        </div>
+
+        <div class="skills-legend reveal">
+          <span class="legend-item"><span class="tier-dot tier-prod"></span> Primary / Production</span>
+          <span class="legend-item"><span class="tier-dot tier-proj"></span> Project-proven</span>
+          <span class="legend-item"><span class="tier-dot tier-cert"></span> Certified</span>
+          <span class="legend-item"><span class="tier-dot tier-core"></span> Core / Working</span>
+        </div>
+
+        <div class="skills-layout">
+          <div id="skills-matrix" class="reveal"></div>
+
+          <aside class="card skill-inspector reveal reveal-delay-1" id="skill-inspector">
+            <div class="inspector-eyebrow">WHERE I USED IT</div>
+            <div class="inspector-skill" id="insp-name">Hover or tap a skill</div>
+            <div class="inspector-tier" id="insp-tier">
+              <span class="tier-dot tier-prod"></span>
+              <span>Verified against Spoorthi's resume</span>
+            </div>
+            <p class="inspector-where" id="insp-where">
+              Select any technology pill on the left to see the exact internship, project, or certification where I applied it.
+            </p>
+            <div class="meter"><div class="meter-fill" id="insp-meter"></div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         05 / THE ROOM (INTERACTIVE ISOMETRIC TROPHY & CREDENTIAL EXPLORER)
+         ======================================================================== -->
+    <section class="section" id="room">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">05 / AWARDS &amp; CREDENTIALS</div>
+          <h2 class="section-title">The room</h2>
+          <p class="section-subtitle">A cutaway of where the wins, leadership roles, and certifications live. Pick any pin to highlight it.</p>
+        </div>
+
+        <div class="room-layout">
+          <div class="card room-canvas-card reveal">
+            <div class="room-header-tags">
+              <span>3D WORKSPACE · DRAG TO ROTATE</span>
+              <button type="button" class="room-reset-btn" id="room-reset-btn" title="Reset 3D angle">↺ Reset 3D</button>
+            </div>
+            <div class="room-svg-stage room-3d-stage" id="room-svg-stage">
+              <div class="room-3d-scene">
+                <div class="room-3d-world" id="room-3d-world">
+                  <!-- Thick extruded 3D floor slab -->
+                  <div class="r3d-floor">
+                    <div class="r3d-floor-grid"></div>
+                    <div class="r3d-rug"></div>
+                    <div class="r3d-lamp-pool"></div>
+                    <div class="r3d-shadow-desk"></div>
+                    <div class="r3d-shadow-cabinet"></div>
+                  </div>
+                  <div class="r3d-slab-left"></div>
+                  <div class="r3d-slab-right"></div>
+
+                  <!-- Back-Left Wall (x = 0) -->
+                  <div class="r3d-wall-left">
+                    <div class="r3d-window">
+                      <div class="r3d-moon"></div>
+                      <span class="r3d-star s1"></span>
+                      <span class="r3d-star s2"></span>
+                      <span class="r3d-star s3"></span>
+                    </div>
+                    <div class="r3d-poster p-hack1"><span>4</span></div>
+                    <div class="r3d-poster p-hack2"><span>5</span></div>
+                    <div class="r3d-wall-trim"></div>
+                  </div>
+
+                  <!-- Back-Right Wall (y = 0) -->
+                  <div class="r3d-wall-right">
+                    <div class="r3d-cert c1"></div>
+                    <div class="r3d-cert c2"></div>
+                    <div class="r3d-cert c3"></div>
+                    <div class="r3d-wall-trim"></div>
+                  </div>
+
+                  <!-- Floating 3D Trophy Shelf on Back-Right Wall -->
+                  <div class="r3d-shelf">
+                    <div class="r3d-shelf-top"></div>
+                    <div class="r3d-shelf-front"></div>
+                    <div class="r3d-trophy t1"><div class="cup"></div><div class="base"></div></div>
+                    <div class="r3d-trophy t2"><div class="cup"></div><div class="base"></div></div>
+                    <div class="r3d-trophy t3"><div class="cup"></div><div class="base"></div></div>
+                  </div>
+
+                  <!-- Low 3D Credenza Cabinet -->
+                  <div class="r3d-cabinet">
+                    <div class="r3d-cab-top"></div>
+                    <div class="r3d-cab-front"></div>
+                    <div class="r3d-cab-side"></div>
+                  </div>
+
+                  <!-- Media Console & Glowing Blue Demo Screen -->
+                  <div class="r3d-tv-unit">
+                    <div class="r3d-tv-top"></div>
+                    <div class="r3d-tv-front"></div>
+                    <div class="r3d-tv-screen"><span>&lt;/&gt;</span></div>
+                  </div>
+
+                  <!-- Center 3D Desk + Glowing AI Laptop -->
+                  <div class="r3d-desk">
+                    <div class="r3d-desk-top"></div>
+                    <div class="r3d-desk-front"></div>
+                    <div class="r3d-desk-side"></div>
+                    <div class="r3d-laptop-base"></div>
+                    <div class="r3d-laptop-screen"><span>&gt;_ AI</span></div>
+                  </div>
+
+                  <!-- Potted Plant -->
+                  <div class="r3d-plant">
+                    <div class="r3d-pot"></div>
+                    <div class="r3d-leaf l1"></div>
+                    <div class="r3d-leaf l2"></div>
+                    <div class="r3d-leaf l3"></div>
+                  </div>
+
+                  <!-- Glowing 3D Floor Lamp -->
+                  <div class="r3d-lamp">
+                    <div class="r3d-lamp-base"></div>
+                    <div class="r3d-lamp-pole"></div>
+                    <div class="r3d-lamp-head"></div>
+                  </div>
+
+                  <!-- 9 True 3D Billboarded Clickable Pins -->
+                  <button type="button" class="room-pin r3d-pin active" data-pin="1" data-x="72" data-y="22" data-z="126" style="--pin-color:#c8ff2e" aria-label="Pin 1: Ignitron 2025 Winner"><span class="pin-inner"><span class="pin-ring"></span><b>1</b></span></button>
+                  <button type="button" class="room-pin r3d-pin" data-pin="2" data-x="140" data-y="22" data-z="126" style="--pin-color:#c8ff2e" aria-label="Pin 2: StackSphere Paper Winner"><span class="pin-inner"><span class="pin-ring"></span><b>2</b></span></button>
+                  <button type="button" class="room-pin r3d-pin" data-pin="3" data-x="208" data-y="22" data-z="126" style="--pin-color:#c8ff2e" aria-label="Pin 3: Ignitron Pre-Events Runner-Up"><span class="pin-inner"><span class="pin-ring"></span><b>3</b></span></button>
+                  <button type="button" class="room-pin r3d-pin" data-pin="4" data-x="28" data-y="62" data-z="134" style="--pin-color:#60a5fa" aria-label="Pin 4: Monaithon & Hackfest"><span class="pin-inner"><span class="pin-ring"></span><b>4</b></span></button>
+                  <button type="button" class="room-pin r3d-pin" data-pin="5" data-x="28" data-y="118" data-z="134" style="--pin-color:#60a5fa" aria-label="Pin 5: Hackshetra"><span class="pin-inner"><span class="pin-ring"></span><b>5</b></span></button>
+                  <button type="button" class="room-pin r3d-pin" data-pin="6" data-x="48" data-y="198" data-z="118" style="--pin-color:#60a5fa" aria-label="Pin 6: MTD Marathon"><span class="pin-inner"><span class="pin-ring"></span><b>6</b></span></button>
+                  <button type="button" class="room-pin r3d-pin" data-pin="7" data-x="154" data-y="148" data-z="88" style="--pin-color:#fb923c" aria-label="Pin 7: Placement & Student Coordinator"><span class="pin-inner"><span class="pin-ring"></span><b>7</b></span></button>
+                  <button type="button" class="room-pin r3d-pin" data-pin="8" data-x="132" data-y="44" data-z="64" style="--pin-color:#e2e8f0" aria-label="Pin 8: Snowflake On-Demand 6 Badges"><span class="pin-inner"><span class="pin-ring"></span><b>8</b></span></button>
+                  <button type="button" class="room-pin r3d-pin" data-pin="9" data-x="236" data-y="90" data-z="120" style="--pin-color:#e2e8f0" aria-label="Pin 9: OpenCV & Core Certifications"><span class="pin-inner"><span class="pin-ring"></span><b>9</b></span></button>
+                </div>
+              </div>
+
+            <!-- Floating Interactive Room Callout Popup Card (overlaid on the 3D room!) -->
+            <div class="room-callout hidden" id="room-callout" role="dialog" aria-live="polite">
+              <div class="callout-top">
+                <span class="callout-eyebrow" id="callout-eyebrow">
+                  <span class="tier-dot" id="callout-dot"></span>
+                  <span id="callout-cat">RECOGNITION &amp; WINS · DEC 2025</span>
+                </span>
+                <button type="button" class="callout-close" id="callout-close" aria-label="Close popup">×</button>
+              </div>
+              <div class="callout-title" id="callout-title">Ignitron 2025 — Winner</div>
+              <div class="callout-sub" id="callout-sub">Pixel Craft &amp; Mind Matrix · GM University</div>
+              <p class="callout-story" id="callout-story">Clinched double wins across creative UI design and analytical problem solving.</p>
+              <div class="callout-footer">
+                <span class="callout-badge" id="callout-badge">1st Place · Winner</span>
+                <div class="callout-nav">
+                  <button type="button" id="callout-prev" aria-label="Previous highlight">‹</button>
+                  <span id="callout-counter">1 / 9</span>
+                  <button type="button" id="callout-next" aria-label="Next highlight">›</button>
+                </div>
+              </div>
+            </div>
+            </div>
+
+            <div class="room-hint-bar">
+              <span>✦ DRAG TO ORBIT IN 3D · CLICK ANY PIN (1–9)</span>
+            </div>
+          </div>
+
+          <div class="room-groups" id="room-groups"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         06 / SERVICES & DIRECT CLIENT REGISTRATION (NO LINKEDIN SUBSCRIPTION!)
+         ======================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">06 / SERVICES &amp; CLIENT PORTAL</div>
+          <h2 class="section-title">Services you can book directly</h2>
+          <p class="section-subtitle">
+            Offering Custom Software Development, Web Development, and Database Development — register your project right here, no LinkedIn subscription needed.
+          </p>
+        </div>
+
+        <!-- 3 Interactive Service Cards -->
+        <div class="services-grid" id="services-grid"></div>
+
+        <!-- Direct Client Registration Portal -->
+        <div class="card register-shell reveal" id="register">
+          <div class="register-header">
+            <div>
+              <h3>Client Project Registration</h3>
+              <p>Select one or more services, share your project scope, and get a confirmation ID immediately.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="no-linkedin-pill" id="backend-status-pill">
+                <span class="tier-dot tier-prod" id="backend-status-dot"></span>
+                <span id="backend-status-text">DIRECT REGISTRATION · NO LINKEDIN NEEDED</span>
+              </span>
+              <button type="button" class="saved-badge-btn" id="open-saved-btn">
+                <span>Saved Inquiries:</span>
+                <strong id="saved-count">0</strong>
+              </button>
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="client-reg-form" novalidate>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.12em;color:var(--text-muted);text-transform:uppercase;margin-bottom:10px;">
+              1. Select Service(s) *
+            </div>
+            <div class="service-chips" id="service-chips"></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="reg-name">Full Name / Organization *</label>
+                <input id="reg-name" name="name" type="text" placeholder="e.g. Aarav Nair · Coastal Retail Pvt Ltd" required />
+              </div>
+              <div class="field">
+                <label for="reg-email">Email Address *</label>
+                <input id="reg-email" name="email" type="email" placeholder="you@company.com" required />
+              </div>
+              <div class="field">
+                <label for="reg-phone">Phone / WhatsApp Number *</label>
+                <input id="reg-phone" name="phone" type="tel" placeholder="+91 98XXXXXX10" required />
+              </div>
+              <div class="field">
+                <label for="reg-timeline">Desired Timeline</label>
+                <select id="reg-timeline" name="timeline">
+                  <option value="ASAP (1–2 weeks)">ASAP (1–2 weeks)</option>
+                  <option value="Standard (2–4 weeks)" selected>Standard (2–4 weeks)</option>
+                  <option value="Medium (1–2 months)">Medium (1–2 months)</option>
+                  <option value="Flexible / Ongoing">Flexible / Ongoing</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reg-budget-mode">Budget</label>
+                <select id="reg-budget-mode" name="budgetMode">
+                  <option value="Let's discuss" selected>Let's discuss</option>
+                  <option value="Specify my budget">I'll enter my budget</option>
+                </select>
+              </div>
+              <div class="field custom-budget-field" id="custom-budget-wrap" style="display:none;">
+                <label for="reg-budget-custom">Your Budget (Optional)</label>
+                <input id="reg-budget-custom" name="budgetCustom" type="text" placeholder="e.g. Under ₹50,000 or $600" />
+              </div>
+              <div class="field">
+                <label for="reg-contact-pref">Preferred Contact Channel</label>
+                <select id="reg-contact-pref" name="preferredChannel">
+                  <option value="WhatsApp" selected>WhatsApp</option>
+                  <option value="Email">Email</option>
+                  <option value="Phone Call">Phone Call</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="reg-title">Project Title / Short Summary *</label>
+                <input id="reg-title" name="projectTitle" type="text" placeholder="e.g. Inventory dashboard with PostgreSQL & React" required />
+              </div>
+              <div class="field full">
+                <label for="reg-details">Project Requirements &amp; Goals *</label>
+                <textarea id="reg-details" name="details" placeholder="Briefly describe what you'd like built, users, integrations, or database requirements..." required></textarea>
+              </div>
+            </div>
+
+            <div class="form-error" id="reg-error" role="alert"></div>
+
+            <div class="register-footer">
+              <div class="register-note">
+                Submitting generates a Reference ID, saves your brief locally, and lets you send it straight to Spoorthi via <strong>Email</strong> or <strong>WhatsApp</strong> in one click (no LinkedIn required).
+              </div>
+              <button type="submit" class="btn btn-primary magnetic" id="reg-submit-btn">
+                <span>Complete Client Registration</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Registration Confirmation State -->
+          <div class="reg-success" id="reg-success">
+            <div class="check-ring">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3>You're registered!</h3>
+            <p style="color:var(--text-muted);max-width:520px;margin:0 auto;">
+              Your project brief is ready. Use your Reference ID below and send it directly to Spoorthi on Email or WhatsApp for a fast response.
+            </p>
+            <div class="ref-id-box" id="reg-ref-id">SKP-2026-0000</div>
+            <div class="reg-sync-status" id="reg-sync-status">Saved locally · Ready to dispatch</div>
+            <div class="dispatch-actions">
+              <a href="#" id="dispatch-email-btn" class="btn btn-primary magnetic">
+                <span>Send via Email ↗</span>
+              </a>
+              <a href="#" id="dispatch-wa-btn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">
+                <span>Send via WhatsApp ↗</span>
+              </a>
+              <button type="button" id="dispatch-copy-btn" class="btn btn-secondary magnetic">
+                <span>Copy Brief</span>
+              </button>
+            </div>
+            <button type="button" id="reg-new-btn" class="btn btn-secondary" style="padding:8px 16px;font-size:0.8rem;">
+              Register another project
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         07 / CONTACT
+         ======================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">07 / CONTACT</div>
+          <h2 class="section-title">Let's connect the dots.</h2>
+        </div>
+
+        <div class="card contact-card reveal">
+          <p>
+            Internships, full-stack engineering, AI/ML workflows, Databricks &amp; Snowflake pipelines, or custom software, web &amp; database projects — I'm happy to talk about any of it.
+          </p>
+          <a href="mailto:spoorthikp34@gmail.com" class="contact-email">
+            <span>spoorthikp34@gmail.com</span>
+            <span style="color:var(--accent)">↗</span>
+          </a>
+          <div class="contact-row">
+            <a href="https://www.linkedin.com/in/spoorthi-k-p" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">LinkedIn ↗</a>
+            <a href="https://github.com/spoorthi34" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">GitHub ↗</a>
+            <a href="tel:+919606011703" class="btn btn-secondary magnetic">+91 96060 11703</a>
+            <a href="#register" class="btn btn-primary magnetic">Register a Service →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Spoorthi K P · Built with motion &amp; care</span>
+      <span>Udupi, Karnataka · spoorthikp34@gmail.com</span>
+    </div>
+  </footer>
+
+  <!-- Printable Resume Modal -->
+  <div class="modal-backdrop" id="resume-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+      <div class="modal-head no-print">
+        <h3 id="resume-modal-title">Resume — Spoorthi K P</h3>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary" style="padding:8px 14px;font-size:0.8rem;" onclick="window.print()">Print / Save PDF</button>
+          <button type="button" class="icon-btn" id="close-resume-btn" aria-label="Close resume modal">✕</button>
+        </div>
+      </div>
+      <div class="resume-sheet" id="resume-sheet"></div>
+    </div>
+  </div>
+
+  <!-- Saved Client Inquiries Modal -->
+  <div class="modal-backdrop" id="saved-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+      <div class="modal-head">
+        <h3 id="saved-modal-title">Saved Client Registrations</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" style="padding:7px 12px;font-size:0.78rem;" id="export-csv-btn">Export CSV</button>
+          <button type="button" class="btn btn-secondary" style="padding:7px 12px;font-size:0.78rem;" id="clear-saved-btn">Clear</button>
+          <button type="button" class="icon-btn" id="close-saved-btn" aria-label="Close saved modal">✕</button>
+        </div>
+      </div>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 16px;">
+        Inquiries registered in this browser are stored locally in <code>localStorage</code> until you connect a live Formspree / Web3Forms endpoint in <code>data.js</code>.
+      </p>
+      <div class="saved-list" id="saved-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
